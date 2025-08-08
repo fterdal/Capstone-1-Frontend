@@ -8,10 +8,26 @@ import Login from "./components/Login";
 import Signup from "./components/Signup";
 import Home from "./components/Home";
 import NotFound from "./components/NotFound";
-import { API_URL } from "./shared";
+import { API_URL, SOCKETS_URL, NODE_ENV } from "./shared";
+import { io } from "socket.io-client";
+import DisplayUserInfo from "./components/DisplayUserInfo";
+import ReceiptUploader from "./components/ReceiptUploader";
+import CreateGroup from "./components/CreateGroup";
+
+const socket = io(SOCKETS_URL, {
+  withCredentials: NODE_ENV === "production",
+});
+
+import ImageRender from "./components/ImageRender";
 
 const App = () => {
   const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    socket.on("connect", () => {
+      console.log("🔗 Connected to socket");
+    });
+  }, []);
 
   const checkAuth = async () => {
     try {
@@ -55,6 +71,10 @@ const App = () => {
           <Route path="/signup" element={<Signup setUser={setUser} />} />
           <Route exact path="/" element={<Home />} />
           <Route path="*" element={<NotFound />} />
+          <Route path="/ocr" element={<ImageRender />} />
+          <Route path="/VerifyRender" element={<ReceiptUploader />} />
+          <Route path="U" element={<DisplayUserInfo />} />
+          <Route path="L" element={<CreateGroup />} />
         </Routes>
       </div>
     </div>

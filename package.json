@@ -1,9 +1,9 @@
 {
-  "name": "capstone-1-frontend",
+  "name": "capstone-2-frontend",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "start": "webpack --mode production",
+    "start": "NODE_ENV=production webpack --mode production",
     "build": "webpack --mode production",
     "vercel-build": "npm run build",
     "lint": "eslint src/**/*.{js,jsx}",
@@ -17,22 +17,29 @@
     "@auth0/auth0-react": "^2.3.0",
     "@babel/core": "^7.27.4",
     "@babel/preset-react": "^7.27.1",
-    "axios": "^1.10.0",
+    "@tailwindcss/postcss": "^4.1.11",
+    "axios": "^1.11.0",
     "babel-loader": "^10.0.0",
     "dotenv": "^17.1.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.6.3",
+    "socket.io-client": "^4.8.1",
+    "tesseract.js": "^6.0.1",
     "webpack": "^5.99.9",
     "webpack-cli": "^6.0.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.29.0",
+    "autoprefixer": "^10.4.21",
     "css-loader": "^7.1.2",
     "eslint": "^9.29.0",
     "eslint-plugin-react": "^7.37.5",
     "globals": "^16.2.0",
+    "postcss": "^8.5.6",
+    "postcss-loader": "^8.1.1",
     "style-loader": "^4.0.0",
+    "tailwindcss": "^4.1.11",
     "webpack-dev-server": "^5.2.2"
   }
 }
