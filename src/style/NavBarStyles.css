@@ -2,12 +2,16 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: sticky;
+  position: fixed; 
   top: 0;
+  left: 0; 
+  right: 0; 
   z-index: 100;
   background-color: #f8f9fa;
   padding: 1rem 2rem;
   border-bottom: 1px solid #e9ecef;
+  height: 70px;
+  box-sizing: border-box;
 }
 
 .nav-brand a {
@@ -19,6 +23,19 @@
 
 .nav-brand a:hover {
   color: #007bff;
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.nav-section {
+  display: flex;
+  align-items: center;
 }
 
 .nav-links {
@@ -38,6 +55,7 @@
   padding: 0.5rem 1rem;
   border-radius: 4px;
   transition: all 0.2s;
+  font-weight: 500;
 }
 
 .nav-link:hover {
@@ -69,4 +87,35 @@
 
 .logout-btn:hover {
   background-color: #c82333;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem;
+  }
+
+  .nav-center {
+    gap: 1rem;
+  }
+
+  .nav-link {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .username {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-center {
+    gap: 0.5rem;
+  }
+
+  .nav-link {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+  }
 }

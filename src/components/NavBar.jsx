@@ -1,12 +1,30 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import "./NavBarStyles.css";
+import "../style/NavBarStyles.css";
 
 const NavBar = ({ user, onLogout }) => {
   return (
     <nav className="navbar">
       <div className="nav-brand">
-        <Link to="/">Capstone I</Link>
+        <Link to="/">Capstone-2</Link>
+      </div>
+
+      <div className="nav-center">
+        <div className="nav-section">
+          <Link to="/dashboard" className="nav-link">Dashboard</Link>
+        </div>
+        
+        <div className="nav-section">
+          <Link to="/social" className="nav-link">Social</Link>
+        </div>
+
+        <div className="nav-section">
+          <Link to="/ai-playlist" className="nav-link">AI Playlist</Link>
+        </div>
+
+        <div className="nav-section">
+          <Link to="/profile" className="nav-link">My Profile</Link>
+        </div>
       </div>
 
       <div className="nav-links">
@@ -19,11 +37,8 @@ const NavBar = ({ user, onLogout }) => {
           </div>
         ) : (
           <div className="auth-links">
-            <Link to="/login" className="nav-link">
-              Login
-            </Link>
-            <Link to="/signup" className="nav-link">
-              Sign Up
+            <Link to="/auth" className="nav-link">
+              Log In
             </Link>
           </div>
         )}
