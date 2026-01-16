@@ -8,7 +8,7 @@ module.exports = {
   output: {
     path: path.resolve(__dirname, "dist"),
     filename: "main.js",
-    publicPath: "/",
+    publicPath: "/", // needed for React Router
   },
   devtool: "source-map",
   plugins: [
@@ -35,6 +35,14 @@ module.exports = {
         test: /\.css$/,
         use: ["style-loader", "css-loader"],
       },
+      {
+        // This is the missing rule for handling images
+        test: /\.(png|jpe?g|gif|svg)$/i,
+        type: "asset/resource",
+        generator: {
+          filename: "images/[hash][ext][query]",
+        }
+      },
     ],
   },
   resolve: {
@@ -47,5 +55,7 @@ module.exports = {
     compress: true,
     historyApiFallback: true,
     port: 3000,
+    host: "127.0.0.1",
+    open: true,         // Auto-open browser
   },
 };
