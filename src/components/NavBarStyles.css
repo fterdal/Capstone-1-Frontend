@@ -1,3 +1,95 @@
+@keyframes logo-dance-run {
+  0% {
+    transform: translateX(-50%) scale(1) rotate(-5deg);
+  }
+  5% {
+    transform: translateX(-50%) scale(1.08) rotate(8deg);
+  }
+  10% {
+    transform: translateX(-50%) scale(1.12) rotate(-8deg);
+  }
+  15% {
+    transform: translateX(-50%) scale(1.08) rotate(8deg);
+  }
+  20% {
+    transform: translateX(-50%) scale(1) rotate(-5deg);
+  }
+  40% {
+    transform: translateX(-50%) scale(1) rotate(0deg);
+  }
+  60% {
+    transform: translateX(120vw) scale(1) rotate(0deg);
+    opacity: 0;
+  }
+  61% {
+    transform: translateX(-120vw) scale(1) rotate(0deg);
+    opacity: 0;
+  }
+  62% {
+    transform: translateX(-50%) scale(1) rotate(-5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scale(1) rotate(-5deg);
+    opacity: 1;
+  }
+}
+.navbar-logo {
+  width: 55px;
+  height: 55px;
+  transition: width 0.3s, height 0.3s, margin 0.3s;
+  position: relative;
+  left: 0;
+  top: 0;
+  transform: none;
+  margin: 0 0 0 0;
+  z-index: 200;
+  display: block;
+}
+
+@media (min-width: 601px) {
+  .navbar {
+    justify-content: flex-start;
+  }
+  .nav-brand {
+    width: auto;
+    display: flex;
+    justify-content: flex-start;
+  }
+  .navbar-logo {
+    width: 85px; /* 75px * 1.4 = 105px */
+    height: 85px;
+    margin: 0 0 0 0;
+    top: 0;
+    left: 0;
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    justify-content: flex-start;
+  }
+  .nav-brand {
+    width: auto;
+    display: flex;
+    justify-content: flex-start;
+  }
+  .navbar-logo {
+    width: 75px;
+    height: 75px;
+    margin: 0 0 0 0;
+    top: 0;
+    left: 0;
+    display: block;
+  }
+}
+
+/*
+  === NAVBAR BACKGROUND COLOR ===
+  To change the navbar color, edit the background property below.
+  Example: background: #e3f2fd; (baby blue)
+*/
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -5,16 +97,185 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: #f8f9fa;
-  padding: 1rem 2rem;
-  border-bottom: 1px solid #e9ecef;
+  background: #f5fdff; /* <-- NAVBAR COLOR (baby blue) */
+  padding: 1rem 2rem 0.5rem 2rem;
+  border: none;
+  pointer-events: none;
+  min-height: 70px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  margin-bottom: 2px;
 }
+
+/*
+  === USERNAME PLACEMENT (Mobile) ===
+  To move the username left, right, or center on mobile, edit the justify-content property below.
+  Example: justify-content: center; (centered), flex-start (left), flex-end (right)
+*/
+/*
+  === USERNAME CONTAINER POSITIONING ===
+  To move the username container up/down or adjust spacing, edit top, transform, and gap below.
+*/
+.nav-user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  pointer-events: auto;
+  justify-content: center; /* <-- USERNAME PLACEMENT (Mobile) */
+  width: 100%;
+  position: absolute;
+  left: 0;
+  top: 46%; /* <-- Move up/down (was 50%) */
+  transform: translateY(-34%); /* <-- Move up/down (was -50%) */
+  z-index: 201;
+}
+
+/*
+  === USERNAME STACK (Welcome + Username) ===
+  To adjust vertical spacing between 'Welcome:' and username, edit gap and margin below.
+*/
+/*
+  === USERNAME STACK HORIZONTAL POSITION (Mobile) ===
+  To move the welcome/username stack right or left on mobile, edit margin-left below.
+  Example: margin-left: 12px; (moves right), 0 (default)
+*/
+.username-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem; /* <-- Space between Welcome and username */
+  margin-left: 26px; /* <-- Move welcome/username 12px to the right (Mobile) */
+}
+
+.username-welcome {
+  font-size: 0.95rem;
+  color: #888;
+  font-weight: 400;
+  margin-bottom: 0.1rem; /* <-- Space below Welcome */
+  letter-spacing: 0.01em;
+}
+@media (min-width: 601px) {
+  /*
+    === USERNAME PLACEMENT (Desktop) ===
+    To center the username container horizontally in the navbar on desktop, use left/top/transform below.
+    To move up/down, edit top/transform. To move left/right, edit left.
+  */
+  .nav-user-info {
+    position: absolute;
+    left: 50%; /* <-- USERNAME CENTER (Desktop) */
+    top: 46%; /* <-- Move up/down (was 50%) */
+    transform: translate(-50%, -46%);
+    width: max-content;
+    margin-left: 0;
+  }
+}
+
+/*
+  === HAMBURGER ICON POSITION ===
+  To move the hamburger icon further right, edit the right property below.
+  Example: right: 2rem; (default), right: 2rem + 12px = calc(2rem - -12px)
+*/
+.hamburger-container {
+  position: absolute;
+  right: calc(2rem - 28px); /* <-- Move hamburger 12px more to the right */
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+/* Hamburger Menu */
+/*
+  The hamburger button is now fully clickable. To adjust the clickable area, edit width/height below.
+*/
+/*
+  === HAMBURGER BUTTON CLICKABLE AREA ===
+  To make the hamburger fully clickable, ensure width/height cover the whole icon and remove any gaps.
+  You can adjust width/height below for a larger or smaller clickable area.
+*/
+.McButton {
+  width: 60px; /* <-- Clickable area width */
+  height: 60px; /* <-- Clickable area height */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 300;
+  padding: 0;
+  gap: 0;
+  touch-action: manipulation;
+}
+/*
+  To change the color of the 3 lines (hamburger icon), edit the 'background' property below:
+  Example: background: #000; for black lines, background: #fff; for white lines
+*/
+.McButton b {
+  display: block;
+  width: 44px;
+  height: 3px;
+  background: black; /* <-- HAMBURGER LINES COLOR */
+  border-radius: 2px;
+  transition: all 0.3s cubic-bezier(.4,2.3,.3,1);
+  position: relative;
+  margin: 6px 0; /* Ensures lines are spaced but button is fully clickable */
+}
+.McButton b:nth-child(1) {
+  top: 0;
+}
+.McButton b:nth-child(2) {
+  top: 0;
+}
+.McButton b:nth-child(3) {
+  top: 0;
+}
+.McButton.active b:nth-child(1) {
+  transform: translateY(15px) rotate(45deg);
+}
+.McButton.active b:nth-child(2) {
+  opacity: 0;
+}
+.McButton.active b:nth-child(3) {
+  transform: translateY(-15px) rotate(-45deg);
+}
+
+/*
+  Hamburger dropdown uses absolute positioning and a very high z-index so it appears above the map but within the navbar area.
+  Adjust z-index if needed.
+*/
+/*
+  Hamburger dropdown in portal: fixed to top right, always above all content.
+*/
+/*
+  Hamburger dropdown in portal: fixed to top right, always above all content.
+  To adjust the left padding (space between button and left edge), change padding-left below.
+*/
+.hamburger-dropdown-portal {
+  position: fixed;
+  top: 80px;
+  right: 2rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  padding: 8px 8px 8px 6px; /* <-- left padding reduced by 10px (was 16px) */
+  min-width: 120px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  height: 48px; /* <-- Set dropdown height to match button height */
+}
+
 
 .nav-brand a {
   font-size: 1.5rem;
   font-weight: bold;
   color: #333;
   text-decoration: none;
+  background: transparent;
+  pointer-events: auto;
 }
 
 .nav-brand a:hover {
@@ -24,12 +285,15 @@
 .nav-links {
   display: flex;
   align-items: center;
+  background: transparent;
+  pointer-events: auto;
 }
 
 .auth-links {
   display: flex;
   gap: 1rem;
   align-items: center;
+  background: transparent;
 }
 
 .nav-link {
@@ -38,35 +302,73 @@
   padding: 0.5rem 1rem;
   border-radius: 4px;
   transition: all 0.2s;
+  background: rgba(0,0,0,0.2);
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
 .nav-link:hover {
   color: #007bff;
-  background-color: #e9ecef;
+  background: rgba(0,0,0,0.4);
 }
 
 .user-section {
   display: flex;
   align-items: center;
   gap: 1rem;
+  background: transparent;
 }
 
+/*
+  === USERNAME FONT SIZE (Mobile) ===
+  To change the username font size on mobile, edit font-size below.
+*/
 .username {
   color: #666;
   font-weight: 500;
+  font-size: 1.33rem; /* <-- USERNAME FONT SIZE (Mobile) */
 }
 
+@media (min-width: 601px) {
+  /*
+    === USERNAME FONT SIZE (Desktop) ===
+    To change the username font size on desktop, edit font-size below.
+  */
+  .username {
+    font-size: 1.55rem; /* <-- USERNAME FONT SIZE (Desktop) */
+  }
+}
+
+/*
+  Logout button always fills the vertical height of the dropdown container.
+  On mobile, the button always shows the hover color.
+  To adjust the height, edit height below. To adjust color, edit background-color.
+*/
+
+/*
+  Logout button always shows #c82333 on mobile (no hover), and changes on hover for desktop browsers only.
+*/
+/*
+  Logout button is solid #c82333 (no overlay) on all devices, with white text.
+  To adjust color, edit background-color below.
+*/
 .logout-btn {
-  background-color: #dc3545;
-  color: white;
+  background-color: #c82333;
+  color: #fff;
   border: none;
-  padding: 0.5rem 1rem;
+  padding: 6px 28px;
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.875rem;
   transition: background-color 0.2s;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
 }
 
-.logout-btn:hover {
-  background-color: #c82333;
+@media (hover: hover) and (pointer: fine) {
+  .logout-btn:hover {
+    background-color: #c82333;
+  }
 }
